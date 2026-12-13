@@ -1,0 +1,15 @@
+zone "domena.local" IN {
+  type primary;
+  file "/etc/bind/forward.domena.local.db";
+  allow-update { none; };
+  allow-transfer { none; };
+  also-notify { none; };
+};
+
+zone "10.168.192.in-addr.arpa" IN {
+  type primary;
+  file "/etc/bind/reverse.domena.local.db";
+  allow-update { none; };
+  allow-transfer { none; };
+  also-notify { none; };
+};
