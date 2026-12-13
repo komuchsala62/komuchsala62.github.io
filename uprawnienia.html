@@ -1,0 +1,17 @@
+ls -l / - lista uprawnień
+sudo chown uczen1:uczen1 /folder/ - zmienia właściciela folderu na uczen1
+ls -ld /folder/ - wyświetla właściciela
+touch skrypt1.sh
+ls -l skrypt1.sh
+chmod 640 skrypt1.sh - nadaje uprawnienia rw-,r--,---
+
+Uprawnienia:
+r - odczyt (4)
+w - zapis (2)
+x - wykonanie (1)
+- (myślnik) - brak uprawnienia (0)
+rwx - wszystkie uprawnienia (7)
+Kolejność:
+1. właściciel
+2. grupa
+3. pozostali
