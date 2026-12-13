@@ -1,1 +1,32 @@
-
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      #dhcp4: true
+      addresses:
+        - "172.16.0.10/16"
+      nameservers:
+        addresses:
+          - "8.8.8.8"
+          - "1.1.1.1"
+        search: []
+      routes:
+        - to: "default"
+          via: "172.16.0.1"
+      match:
+        macaddress: 00:0c:29:a7:42:6d
+      set-name: WAN
+      optional: true
+    ens37:
+      addresses:
+        - "192.168.10.10/24"
+      nameservers:
+        addresses:
+          - "192.168.10.10"
+          - "8.8.8.8"
+        search: []
+      match:
+        macaddress: 00:0c:29:a7:42:77
+      set-name: LAN
+      optional: true
