@@ -1,0 +1,49 @@
+sudo apt install vsftpd -y
+sudo systemctl status vsftpd
+sudo cp /etc/vsftpd.conf ~/vsftpd.conf-kopia
+sudo nano /etc/vsftpd.conf - patrz niżej
+
+Ustawiamy:
+listen_ipv6=YES
+anonymous_enable=YES
+local_enable=YES
+write_enable=YES
+anon_root=/srv/ftp/public
+no_anon_password=YES
+hide_ids=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+
+Whitelista:
+userlist_enable=YES
+userlist_file=/etc/vsftpd.user_list
+userlist_deny=NO
+
+sudo nano /etc/vsftpd.user_list - dodajemy użytkowników do whitelisty w osobnych linijkach (anonymous i ftp też)
+sudo mkdir -p /srv/ftp/public
+sudo chown -R nobody:nogroup /srv/ftp
+sudo chmod -R 755 /srv/ftp
+ls -l
+sudo tree
+sudo systemctl restart vsftpd
+sudo systemctl status vsftpd
+cd /srv/ftp/public
+sudo mkdir Testowanie
+sudo touch plik1.txt
+
+Na kliencie łączymy się poprzez ftp://192.168.10.10 lub w terminalu poprzez ftp 192.168.10.10 (dalej put, get, cd, ls -l, lcd, exit itd.)
+
+sudo nano /etc/shells - dopisujemy na końcu /usr/sbin/noshell
+sudo addgroup nauczyciele
+sudo useradd -d /srv/ftp/nauczyciele -s /usr/sbin/noshell nauczyciel001
+sudo passwd nauczyciel001
+sudo mkdir -p /srv/ftp/nauczyciele/wspolne
+sudo chmod 770 /srv/ftp/nauczyciele/wspolne
+sudo chmod :nauczyciele /srv/ftp/nauczyciele/wspolne
+sudo usermod -G nauczyciele -a nauczyciel001
+getent group nauczyciele
+sudo nano /etc/vsftpd.user_list - dopisujemy nauczyciel001 do whitelisty
+sudo systemctl restart vsftpd
+sudo systemctl status vsftpd
+cd /srv/ftp/nauczyciele
+sudo touch wspolne/wspolne1.txt
