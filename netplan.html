@@ -2,3 +2,8 @@ ip a
 cd /etc/netplan
 ls -l - szukamy jak nazywa się plik netplanu (np. 50-cloud-init.yaml)
 sudo cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.old - kopia zapasowa
+sudo nano /etc/netplan/50-cloud-init.yaml - zmieniamy ustawienia karty sieciowej (przykładowa konfiguracja w /netplan.yaml)
+sudo netplan apply
+ip a
+sudo ip link set LAN down - wyłączanie karty sieciowej
+sudo ip link set LAN up - włączanie karty sieciowej
