@@ -1,0 +1,15 @@
+pwd - scieżka bieżącego katalogu
+cd / - przechodzi do katalogu
+ls -l - listuje pliki w katalogu
+sudo nano /etc/shells - powłoki
+sudo nano /etc/passwd - użytkownicy
+chage --help - zmiana parametrów konta użytkownika
+sudo chage -l user1 - informacje o statusie konta
+sudo chage -E 2027-03-22 user1 - ustawia datę wygaśnięcia konta 
+sudo chage user1 - tryb interaktywny
+sudo chage -E -1 user1 - znosi datę wygaśnięcia konta
+sudo passwd -l user1 - blokuje możliwość logowania
+sudo passwd -u user1 - odblokowuje konto
+uptime - czas pracy systemu
+date - data i godzina
+alias adres='ip a' - tworzy komednę alias, która wywołuje ip a (można tak zrobić z każdą komendą)
