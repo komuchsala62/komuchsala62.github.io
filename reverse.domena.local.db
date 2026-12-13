@@ -1,0 +1,11 @@
+$TTL 604800
+@       IN      SOA     server00.domena.local. root.server00.domena.local. (
+                              2
+                         604800
+                          86400
+                        2419200
+                         604800 )
+;
+@       IN      NS      server00.domena.local.
+10      IN      PTR     server00.domena.local.
+100     IN      PTR     klient1.domena.local.
