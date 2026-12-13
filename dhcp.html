@@ -1,0 +1,16 @@
+sudo apt update
+sudo apt install isc-dhcp-server
+systemctl status isc-dhcp-server
+sudo systemctl stop isc-dhcp-server
+sudo nano /etc/default/isc-dhcp-server - wpisujemy nazwę interfejsu LAN
+sudo cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.old - kopia zapasowa
+sudo nano /etc/dhcp/dhcpd.conf
+
+Usuwamy znaki po "A slightly different configuration for an internal subnet" od linii subnet... aż do zamykającego nawiasu klamrowego.
+Przykładowa konfiguracja pliku w /dhcp.conf
+
+sudo systemctl restart isc-dhcp-server - ważne, aby karta LAN była podłączona i aktywna
+sudo systemctl status isc-dhcp-server
+sudo dhcp-lease-list - aktualne dzierżawy
+
+Na windowsie: ipconfig /renew
