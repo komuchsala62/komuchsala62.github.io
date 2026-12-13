@@ -8,7 +8,7 @@ sudo nano /etc/dhcp/dhcpd.conf
 
 Odkomentowanie linii authoritative; (usuwamy znak #)
 Usuwamy znaki po "A slightly different configuration for an internal subnet" od linii subnet... aż do zamykającego nawiasu klamrowego.
-Przykładowa konfiguracja pliku w /dhcp.conf
+Przykładowa konfiguracja pliku w /dhcpd.conf
 
 sudo systemctl restart isc-dhcp-server - ważne, aby karta LAN była podłączona i aktywna
 sudo systemctl status isc-dhcp-server
